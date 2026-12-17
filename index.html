@@ -229,8 +229,8 @@ footer.site{background:var(--ink);color:#E3EFEA;padding:80px 0 40px}
 .foot .me img{width:60px;height:60px;border-radius:50%}
 .copy{font-size:14px;color:#B9C9C2;margin-top:20px}
 
-.wa{position:fixed;bottom:22px;left:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25A55F;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);transition:transform .2s}
-.wa:hover{transform:scale(1.08)}
+.unused-wa{position:fixed;bottom:22px;left:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25A55F;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);transition:transform .2s}
+.unused-wa:hover{transform:scale(1.08)}
 
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
 .reveal.in{opacity:1;transform:none}
@@ -372,7 +372,7 @@ footer.site{background:var(--ink);color:#E3EFEA;padding:80px 0 40px}
 <div class="wrap">
 <div class="center reveal"><span class="eyebrow">איך זה עובד</span><h2 class="h2">מהרעיון ועד היצירה, בארבעה צעדים</h2></div>
 <ol class="steps">
-<li class="reveal" style="--c:#1F8A72"><h3>מספרות לנו</h3><p>פונות בטלפון, בוואטסאפ או בטופס, ומשתפות במה שאתן מחפשות.</p></li>
+<li class="reveal" style="--c:#1F8A72"><h3>מספרות לנו</h3><p>פונות בטלפון, במייל או בטופס, ומשתפות במה שאתן מחפשות.</p></li>
 <li class="reveal" style="--c:#5C6066"><h3>מתכננות יחד</h3><p>בוחרות יחד רעיונות, חומרים וסגנון שמתאימים בדיוק לכן ולקבוצה שלכן.</p></li>
 <li class="reveal" style="--c:#2E7D9A"><h3>יוצרות</h3><p>בקורס, בסדנה מודרכת ונעימה או ביום גיבוש, בקצב שמתאים לכל אחת.</p></li>
 <li class="reveal" style="--c:#2D3033"><h3>נהנות מהתוצאה</h3><p>יצירה מוגמרת, מרגשת ואישית, שתמשיך לצלצל בלב עוד זמן רב.</p></li>
@@ -402,7 +402,6 @@ footer.site{background:var(--ink);color:#E3EFEA;padding:80px 0 40px}
 <p style="font-size:19px">השאירו פרטים ונחזור אליכן לשיחה קצרה ונעימה, כדי לתכנן יחד את היצירה הבאה.</p>
 <ul>
 <li>טלפון: <a href="tel:+972527176329" dir="ltr">052-717-6329</a></li>
-<li>וואטסאפ: <a href="https://wa.me/972527176329" dir="ltr" target="_blank" rel="noopener">052-717-6329</a></li>
 <li>דוא"ל: <a href="mailto:at7176329@gmail.com" dir="ltr">at7176329@gmail.com</a></li>
 </ul>
 </div>
@@ -413,10 +412,10 @@ footer.site{background:var(--ink);color:#E3EFEA;padding:80px 0 40px}
 <label>מספר משתתפות (רשות)<input name="count" type="number" min="1" inputmode="numeric" placeholder="לדוגמה: 15"></label>
 <label class="full">ספרי לנו עוד<textarea name="msg" placeholder="על הקבוצה, על האירוע או על הרעיון שלך…"></textarea></label>
 <div class="form-actions">
-<button class="btn btn-ink" type="submit" data-via="wa">שליחה בוואטסאפ</button>
-<button class="btn btn-line" type="submit" data-via="mail">שליחה במייל</button>
+<button class="btn btn-ink" type="submit" data-via="mail">שליחת הפנייה במייל</button>
+<a class="btn btn-line" href="tel:+972527176329">או התקשרו: <span dir="ltr">052-717-6329</span></a>
 </div>
-<p class="form-note" id="formNote" aria-live="polite">הפרטים נשלחים ישירות לעטרה, דרך הוואטסאפ או תוכנת המייל שלך.</p>
+<p class="form-note" id="formNote" aria-live="polite">הפנייה נפתחת בתוכנת המייל שלך ונשלחת ישירות לעטרה.</p>
 </form>
 </div>
 </div>
@@ -435,7 +434,6 @@ footer.site{background:var(--ink);color:#E3EFEA;padding:80px 0 40px}
 </div>
 </footer>
 
-<a class="wa" href="https://wa.me/972527176329" target="_blank" rel="noopener" aria-label="שליחת הודעה בוואטסאפ"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2 2.2 4 4.5 4.6l1-1 1.8.8-.3 1.4c-3.5.3-7.5-3.4-7.3-7l1.4-.3.8 1.8z"/></svg></a>
 
 <script>
 // marquee, reveals, year, form
@@ -450,11 +448,10 @@ footer.site{background:var(--ink);color:#E3EFEA;padding:80px 0 40px}
   var f=document.getElementById('lead'),note=document.getElementById('formNote');
   f.addEventListener('submit',function(ev){
     ev.preventDefault();
-    var via=(ev.submitter&&ev.submitter.dataset.via)||'wa',d=new FormData(f);
+    var via='mail',d=new FormData(f);
     if(!d.get('name')||!d.get('phone')){note.textContent='נא למלא שם וטלפון.';(d.get('name')?f.phone:f.name).focus();return}
     var text='שלום עטרה, פנייה מהאתר של פעמונית:\nשם: '+d.get('name')+'\nטלפון: '+d.get('phone')+'\nנושא: '+d.get('topic')+(d.get('count')?'\nמספר משתתפות: '+d.get('count'):'')+(d.get('msg')?'\nפרטים: '+d.get('msg'):'');
-    if(via==='mail'){location.href='mailto:at7176329@gmail.com?subject='+encodeURIComponent('פנייה מהאתר – '+d.get('topic'))+'&body='+encodeURIComponent(text)}
-    else{window.open('https://wa.me/972527176329?text='+encodeURIComponent(text),'_blank','noopener')}
+    location.href='mailto:at7176329@gmail.com?subject='+encodeURIComponent('פנייה מהאתר – '+d.get('topic'))+'&body='+encodeURIComponent(text);
     note.textContent='תודה רבה! ההודעה מוכנה לשליחה. נחזור אלייך בהקדם.';
   });
 })();
