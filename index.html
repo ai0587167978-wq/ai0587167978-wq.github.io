@@ -276,7 +276,6 @@ footer.site{background:var(--ink);color:#E3EFEA;padding:80px 0 40px}
 <a class="btn btn-yellow" href="#contact">להרשמה ולפרטים</a>
 <a class="btn btn-line" href="#services">לקורסים ולסדנאות</a>
 </div>
-<p class="hint"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17735F" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v2M6 17h12l-1.5-2V11a4.5 4.5 0 0 0-9 0v4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>הקישו על הפעמון כדי לצלצל בו</p>
 </div>
 <div class="stage" id="stage" role="img" aria-label="פעמון זכוכית תלת־ממדי בגווני מנטה וזהב">
 <img class="fallback" src="assets/logo.png" alt="" width="400" height="400">
@@ -438,9 +437,9 @@ footer.site{background:var(--ink);color:#E3EFEA;padding:80px 0 40px}
 <script>
 // marquee, reveals, year, form
 (function(){
-  var words=['קורסים','סדנאות','ימי גיבוש','קישוטי קיר','אומנות','עיצוב','השראה','אומנות עם נשמה'];
+  var words=['קורסים','סדנאות','ימי גיבוש','אומנות','השראה','יצירה'];
   var t=document.getElementById('marq'),h='';
-  for(var r=0;r<2;r++)words.forEach(function(w){h+='<span>'+w+'<i>✦</i></span>'});
+  for(var r=0;r<4;r++)words.forEach(function(w){h+='<span>'+w+'<i>✦</i></span>'});
   t.innerHTML=h;
   document.getElementById('yr').textContent=new Date().getFullYear();
   var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12}):null;
