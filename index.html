@@ -120,7 +120,7 @@ nav.main a:hover{color:var(--brand-d)}
 .hero .b2{width:440px;height:440px;bottom:-80px;right:-140px;background:radial-gradient(circle,rgba(168,220,201,.75),rgba(168,220,201,0) 70%)}
 .hero .wrap{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:24px}
 .hero-text{flex:1 1 500px;min-width:0;display:flex;flex-direction:column;gap:22px}
-.hero h1{font-size:clamp(42px,6vw,86px);line-height:1.08}
+.hero h1{font-size:clamp(40px,5.2vw,74px);line-height:1.08}
 .hero h1 em{font-style:normal;color:var(--brand);position:relative;display:inline-block}
 .hero h1 em svg{position:absolute;right:0;bottom:-10px;width:100%;height:18px}
 .hero-sub{font-size:clamp(18px,1.7vw,21px);color:var(--ink-2);max-width:580px}
@@ -130,7 +130,7 @@ nav.main a:hover{color:var(--brand-d)}
 .stage canvas{width:100%!important;height:100%!important;display:block;cursor:pointer;touch-action:pan-y}
 .stage .fallback{display:none;position:absolute;inset:0;margin:auto;width:min(380px,80%);height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 40px 80px -40px rgba(45,48,51,.5)}
 .stage.no3d .fallback{display:block}
-.ripple{position:absolute;left:50%;top:72%;width:340px;height:110px;margin:-55px 0 0 -170px;border-radius:50%;border:2px solid rgba(31,138,114,.45);opacity:0;pointer-events:none}
+.ripple{position:absolute;left:56%;top:66%;width:340px;height:110px;margin:-55px 0 0 -170px;border-radius:50%;border:2px solid rgba(31,138,114,.45);opacity:0;pointer-events:none}
 .ripple.go{animation:ripple 1.8s ease-out}
 
 /* marquee */
@@ -276,7 +276,7 @@ footer.site{background:var(--ink);color:#E3EFEA;padding:80px 0 40px}
 <a class="btn btn-line" href="#services">לקורסים ולסדנאות</a>
 </div>
 </div>
-<div class="stage" id="stage" role="img" aria-label="פעמון זכוכית תלת־ממדי בגווני מנטה וזהב">
+<div class="stage" id="stage" role="img" aria-label="הפעמון של פעמונית בתלת־ממד, כמו בלוגו">
 <img class="fallback" src="assets/logo.png" alt="" width="400" height="400">
 <div class="ripple" id="ripple"></div>
 </div>
@@ -459,60 +459,71 @@ footer.site{background:var(--ink);color:#E3EFEA;padding:80px 0 40px}
 <script type="module">
 const stage=document.getElementById('stage');
 const fail=()=>stage.classList.add('no3d');
+const BELL_PATH="M545.0 702.8C551.9 701.7 561.5 699.4 566.5 697.7C571.5 696.1 578.5 693.7 582.2 692.4C603.0 685.3 638.2 662.9 647.4 650.9C649.3 648.3 652.5 645.3 654.3 644.1C659.1 641.2 666.4 633.1 669.0 627.9C670.3 625.5 672.5 621.9 674.0 620.0C675.5 618.1 677.9 614.2 679.4 611.5C680.9 608.8 683.5 604.6 685.2 602.3C690.8 594.8 694.2 559.1 690.0 552.0C688.9 550.1 687.1 546.6 686.0 544.3C683.2 538.4 672.6 527.0 666.6 523.4C656.0 517.1 654.3 509.1 660.6 496.0C664.0 488.9 666.1 480.3 667.5 467.7C668.4 459.3 670.6 458.0 680.3 460.4C689.1 462.5 705.4 473.0 709.6 479.3C714.8 487.2 717.1 498.8 715.1 507.8C713.9 513.6 706.8 526.2 701.0 532.8C696.2 538.2 695.4 540.9 696.9 546.0C698.5 551.5 703.4 555.4 707.7 554.7C711.8 554.0 723.9 546.1 727.6 541.7C732.7 535.7 739.0 521.0 740.7 511.2C744.0 492.9 737.6 470.3 726.7 461.7C724.5 459.9 720.2 456.2 717.3 453.3C713.4 449.6 710.0 447.4 704.9 445.5C701.0 444.0 695.0 441.3 691.6 439.5C687.4 437.3 683.2 436.0 678.9 435.5C668.3 434.4 668.1 434.1 666.5 422.7C666.2 420.1 664.5 414.1 662.9 409.5C661.3 404.8 660.0 400.3 660.0 399.6C660.0 397.6 650.4 379.4 647.1 375.0C645.7 373.2 641.1 366.3 636.9 359.8C623.1 338.2 606.0 321.2 590.6 313.4C575.8 306.0 573.3 304.3 569.9 299.8C565.2 293.2 549.2 284.8 531.5 279.5C526.5 278.0 519.0 275.7 514.7 274.4C502.5 270.7 487.4 269.5 467.5 270.8C448.1 272.0 442.4 273.5 425.8 281.1C419.9 283.8 414.2 286.0 413.2 286.0C410.9 286.0 407.3 282.2 402.6 275.0C391.7 258.3 353.0 217.8 335.0 204.3C328.7 199.5 321.0 193.6 318.0 191.0C312.2 186.2 299.9 177.2 289.0 170.0C285.4 167.6 279.4 163.6 275.5 161.0C271.6 158.4 260.6 152.1 251.0 147.0C241.4 141.9 231.5 136.6 229.0 135.2C226.5 133.9 223.4 132.2 222.0 131.5C219.1 130.0 193.7 118.7 183.6 114.4C171.6 109.3 173.3 108.0 195.5 105.0C213.0 102.7 225.8 100.3 239.0 96.8C244.2 95.4 251.2 93.7 254.5 93.0C277.8 88.4 284.2 83.8 282.7 72.7C281.3 62.7 272.3 60.5 255.5 65.9C250.6 67.6 238.6 70.5 229.0 72.5C219.4 74.5 208.5 76.8 204.9 77.6C201.3 78.4 194.8 79.5 190.4 80.0C186.1 80.5 178.7 81.3 174.0 81.9C146.2 85.3 98.0 85.3 82.0 81.9C67.7 78.8 62.5 80.3 58.8 88.6C54.1 99.3 59.6 104.4 80.0 108.5C93.2 111.2 125.8 121.1 149.5 129.8C178.5 140.5 181.4 141.6 196.8 149.1C204.8 152.9 211.8 156.0 212.4 156.0C213.0 156.0 215.1 157.0 217.0 158.2C221.0 160.6 225.0 162.8 236.5 169.0C240.9 171.3 247.4 175.1 251.0 177.5C254.6 179.8 261.3 184.0 266.0 186.8C270.7 189.6 277.6 194.2 281.5 197.0C285.4 199.8 291.7 204.4 295.7 207.3C302.7 212.4 313.4 221.1 323.5 230.0C326.4 232.5 330.8 236.2 333.3 238.3C340.3 244.0 373.4 280.3 378.5 287.9C380.9 291.5 384.3 296.5 386.0 298.9C389.8 304.5 389.7 304.8 379.4 317.6C363.7 337.2 360.7 342.7 350.8 370.0C345.6 384.6 342.9 418.3 345.4 439.7C346.2 447.3 347.2 458.7 347.6 465.0C348.6 482.4 357.7 510.6 367.2 525.9C368.7 528.3 370.5 531.9 371.1 533.9C372.9 539.7 381.2 553.1 385.5 557.4C394.5 566.2 408.2 569.4 418.2 565.1C425.9 561.7 435.3 550.9 440.4 539.5C442.9 534.0 445.0 529.0 445.0 528.4C445.0 527.7 446.6 523.1 448.5 518.2C450.4 513.2 452.6 504.9 453.4 499.8C454.2 494.7 456.1 487.4 457.7 483.5C460.5 476.5 460.5 476.5 460.5 444.5C460.5 422.6 460.1 410.1 459.2 405.0C456.8 391.5 452.1 371.1 450.4 367.3C449.5 365.2 447.7 360.1 446.5 356.0C442.7 343.8 437.2 331.1 432.9 325.0C425.1 314.1 426.6 308.7 439.3 302.5C451.5 296.6 457.2 295.5 477.5 295.5C496.5 295.5 502.8 296.5 516.5 301.5C519.8 302.7 525.5 304.3 529.3 305.0C534.1 305.9 537.2 307.2 540.3 309.5C542.7 311.4 550.7 316.3 558.1 320.5C575.7 330.6 579.4 333.2 586.2 339.8C589.3 342.8 594.0 346.5 596.6 347.9C600.2 349.9 602.3 352.1 605.5 357.4C607.8 361.2 611.8 366.7 614.5 369.7C624.3 380.9 635.7 401.6 637.4 411.5C637.8 413.7 639.3 418.4 640.6 421.9C644.9 432.7 642.6 434.9 624.5 437.0C619.0 437.6 611.8 438.9 608.5 440.0C605.2 441.0 598.7 442.6 594.1 443.5C585.3 445.2 573.9 449.5 560.6 456.2C556.2 458.4 550.7 460.8 548.4 461.5C546.1 462.2 541.5 464.6 538.3 466.8C535.1 469.1 528.8 472.3 524.4 474.0C518.5 476.2 514.7 478.5 510.4 482.3C507.1 485.2 502.1 489.1 499.1 490.9C492.6 494.8 482.0 504.0 473.6 512.9C464.9 522.0 458.8 528.1 454.5 531.4C452.5 533.0 449.1 536.9 447.0 540.0C444.9 543.0 442.4 546.2 441.5 547.0C438.0 549.9 430.4 562.7 427.0 571.5C425.0 576.5 421.5 583.3 419.2 586.7C416.9 590.0 414.3 594.8 413.4 597.1C412.4 599.5 410.2 604.0 408.4 607.0C405.6 611.6 404.7 614.6 403.1 625.0C402.0 631.9 400.9 638.7 400.5 640.2C399.7 643.1 402.0 652.9 405.0 659.9C416.3 685.6 447.1 702.2 488.5 705.0C505.8 706.1 530.5 705.2 545.0 702.8Z  M496.5 680.3C481.8 679.4 471.3 677.8 467.1 675.9C464.6 674.7 457.6 671.8 451.5 669.3C438.8 664.1 438.8 664.2 432.7 655.2C427.0 646.9 425.5 640.7 427.0 631.6C428.2 624.1 433.0 611.5 437.4 604.0C439.2 601.0 442.7 594.7 445.1 590.1C450.0 580.5 460.3 564.9 466.5 557.5C468.8 554.8 472.2 550.0 474.2 547.0C476.2 543.8 479.5 540.3 482.1 538.7C484.5 537.1 487.9 534.1 489.5 531.8C491.1 529.6 497.4 523.8 503.5 518.9C509.6 514.1 517.2 507.8 520.4 505.0C523.6 502.2 528.4 498.8 531.0 497.5C533.5 496.2 537.5 493.6 539.9 491.6C542.2 489.6 546.4 487.4 549.1 486.6C551.8 485.8 556.6 483.5 559.8 481.6C570.0 475.4 589.4 468.4 610.3 463.6C632.8 458.3 635.8 458.1 639.6 461.3C642.3 463.7 642.3 463.7 641.1 472.7C640.5 477.7 639.3 483.8 638.4 486.2C637.6 488.5 636.2 493.9 635.4 498.0C633.0 510.7 629.8 513.1 612.3 516.1C598.9 518.3 593.0 520.0 584.8 524.1C581.6 525.7 575.8 528.1 571.7 529.4C563.5 532.1 549.6 539.4 543.6 544.4C541.3 546.2 536.8 549.1 533.5 551.0C522.6 557.1 498.9 583.7 494.4 594.8C490.9 603.7 494.6 619.8 501.7 626.0C507.3 631.0 519.7 636.6 530.5 639.0C535.0 640.0 541.5 638.8 555.3 634.5C565.5 631.2 569.2 631.4 576.5 635.1C582.2 638.1 582.9 638.2 591.3 637.6C602.1 636.9 605.2 635.6 614.9 627.9C623.8 620.7 625.0 619.1 628.4 608.6C631.0 600.7 631.0 600.7 628.9 596.2C627.6 593.5 625.0 590.5 622.3 588.7C620.0 587.0 618.0 585.1 618.0 584.6C618.0 583.4 623.1 575.5 629.0 567.3C630.9 564.7 634.5 558.5 637.0 553.6C642.9 541.9 645.3 540.1 650.6 542.8C660.0 547.7 666.1 557.2 667.8 569.7C669.1 578.8 668.3 582.2 662.9 591.0C644.0 621.7 614.9 650.4 595.0 658.0C593.1 658.8 589.7 660.5 587.5 662.0C582.7 665.2 579.2 666.6 572.6 668.0C569.8 668.6 564.5 670.4 560.8 672.1C557.0 673.8 550.5 675.8 546.3 676.6C538.3 678.1 508.3 681.1 504.0 680.8C502.6 680.7 499.2 680.5 496.5 680.3Z  M526.2 611.8C516.8 607.3 517.1 602.7 527.4 588.9C535.6 578.1 549.4 568.5 555.8 569.2C561.0 569.8 572.3 590.4 570.4 595.8C569.3 599.2 552.6 610.4 545.6 612.5C538.7 614.6 531.4 614.3 526.2 611.8Z  M592.2 563.2C590.3 560.4 588.0 554.7 588.0 552.5C588.0 550.2 599.3 542.3 603.7 541.5C611.6 540.2 613.9 542.6 610.1 547.9C609.0 549.4 607.1 553.1 606.0 556.1C602.1 566.0 596.3 569.0 592.2 563.2Z  M401.2 537.4C398.1 535.2 392.7 523.7 378.0 487.5C372.9 474.8 372.1 470.7 369.9 446.5C368.6 431.6 369.0 418.1 371.4 399.5C373.4 383.1 374.2 380.1 378.3 371.0C380.2 366.9 382.5 360.9 383.4 357.8C384.7 353.1 386.7 350.0 393.6 342.0C404.8 329.0 407.1 329.0 413.3 341.5C414.7 344.2 416.7 348.3 417.9 350.5C419.0 352.6 420.0 355.2 420.0 356.2C420.0 357.2 421.5 362.0 423.4 366.8C425.2 371.6 427.1 376.6 427.5 378.0C427.9 379.4 429.7 384.1 431.6 388.6C439.1 406.9 440.0 463.0 433.0 484.5C431.9 487.8 430.1 495.0 429.1 500.5C426.7 512.2 421.6 523.2 413.9 532.8C408.5 539.5 405.7 540.6 401.2 537.4Z";
 try{
   const THREE=await import('three');
   const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+  const {SVGLoader}=await import('three/addons/loaders/SVGLoader.js');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const mobile=matchMedia('(max-width: 820px)').matches;
-  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.25:1.75));
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   stage.appendChild(renderer.domElement);
   const scene=new THREE.Scene();
   const pm=new THREE.PMREMGenerator(renderer);
   scene.environment=pm.fromScene(new RoomEnvironment(renderer),0.04).texture;
-  const camera=new THREE.PerspectiveCamera(32,1,0.1,50);
-  camera.position.set(0,0.25,6.2);
+  const camera=new THREE.PerspectiveCamera(30,1,1,5000);
+  camera.position.set(0,0,1650);
 
-  // bell profile (radius, height)
-  const prof=[[0,1.32],[0.16,1.31],[0.27,1.24],[0.34,1.1],[0.42,0.98],[0.5,0.8],[0.54,0.55],[0.56,0.28],[0.6,0],[0.68,-0.28],[0.82,-0.52],[0.98,-0.7],[1.06,-0.78],[1.07,-0.84],[1.0,-0.82]].map(p=>new THREE.Vector2(p[0],p[1]));
-  const geo=new THREE.LatheGeometry(prof,mobile?72:128);
-  const glass=new THREE.MeshPhysicalMaterial({color:0x9fdcc8,metalness:0,roughness:0.1,transmission:mobile?0.6:0.9,thickness:0.7,ior:1.42,iridescence:0.75,iridescenceIOR:1.3,iridescenceThicknessRange:[120,700],clearcoat:1,clearcoatRoughness:0.08,side:THREE.DoubleSide,attenuationColor:new THREE.Color(0x1f8a72),attenuationDistance:2.2});
-  const gold=new THREE.MeshPhysicalMaterial({color:0xd8b35a,metalness:1,roughness:0.22,clearcoat:0.6});
-  const pivot=new THREE.Group(); pivot.position.y=1.45; scene.add(pivot);
-  const bell=new THREE.Group(); bell.position.y=-1.45; pivot.add(bell);
-  bell.add(new THREE.Mesh(geo,glass));
-  const rim=new THREE.Mesh(new THREE.TorusGeometry(1.065,0.045,24,160),gold); rim.rotation.x=Math.PI/2; rim.position.y=-0.83; bell.add(rim);
-  const band=new THREE.Mesh(new THREE.TorusGeometry(0.575,0.018,16,120),gold); band.rotation.x=Math.PI/2; band.position.y=0.12; bell.add(band);
-  const hook=new THREE.Mesh(new THREE.TorusGeometry(0.17,0.045,20,60),gold); hook.position.y=1.47; bell.add(hook);
-  const clapPivot=new THREE.Group(); clapPivot.position.y=1.0; bell.add(clapPivot);
-  const rod=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,1.55,12),gold); rod.position.y=-0.78; clapPivot.add(rod);
-  const clap=new THREE.Mesh(new THREE.SphereGeometry(0.17,40,30),gold); clap.position.y=-1.6; clapPivot.add(clap);
+  // watercolor discs from the logo (mint ring + yellow centre), painted on canvas
+  function paint(draw){const c=document.createElement('canvas');c.width=c.height=1024;const g=c.getContext('2d');draw(g);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+  function wash(g,r0,r1,col,layers){for(let i=0;i<layers;i++){g.beginPath();const n=90,j=14;for(let k=0;k<=n;k++){const a=k/n*Math.PI*2,rr=r1+(Math.sin(a*3+i)*0.5+Math.random()-.5)*j;g.lineTo(512+Math.cos(a)*rr,512+Math.sin(a)*rr)}if(r0>0){for(let k=n;k>=0;k--){const a=k/n*Math.PI*2,rr=r0+(Math.sin(a*4+i)*0.5+Math.random()-.5)*j;g.lineTo(512+Math.cos(a)*rr,512+Math.sin(a)*rr)}}g.closePath();g.fillStyle=col;g.fill('evenodd')}}
+  const ringTex=paint(g=>wash(g,330,500,'rgba(150,212,205,0.22)',9));
+  const sunTex=paint(g=>{wash(g,0,340,'rgba(232,220,110,0.22)',9);const rg=g.createRadialGradient(560,560,0,512,512,300);rg.addColorStop(0,'rgba(214,196,70,.35)');rg.addColorStop(1,'rgba(214,196,70,0)');g.fillStyle=rg;g.fillRect(0,0,1024,1024)});
+  const discs=new THREE.Group(); scene.add(discs);
+  const ringM=new THREE.Mesh(new THREE.PlaneGeometry(760,760),new THREE.MeshBasicMaterial({map:ringTex,transparent:true,depthWrite:false}));
+  const sunM=new THREE.Mesh(new THREE.PlaneGeometry(760,760),new THREE.MeshBasicMaterial({map:sunTex,transparent:true,depthWrite:false}));
+  ringM.position.z=-120; sunM.position.z=-110; discs.add(ringM,sunM);
+  discs.position.set(95,-70,0);
 
-  // pigment dust
-  const N=mobile?160:320,pos=new Float32Array(N*3),col=new Float32Array(N*3);
-  const pal=[new THREE.Color(0xede59a),new THREE.Color(0xa8dcc9),new THREE.Color(0x2ba88a),new THREE.Color(0xc9a24a)];
-  for(let i=0;i<N;i++){const r=1.6+Math.random()*1.6,a=Math.random()*Math.PI*2;pos[i*3]=Math.cos(a)*r;pos[i*3+1]=(Math.random()-.5)*3.6;pos[i*3+2]=Math.sin(a)*r*.6-0.4;const c=pal[i%4];col.set([c.r,c.g,c.b],i*3)}
+  // the bell line itself, extruded from the logo drawing
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 760"><path fill="#6D6E71" fill-rule="evenodd" d="'+BELL_PATH+'"/></svg>';
+  const data=new SVGLoader().parse(svg);
+  const shapes=[];data.paths.forEach(pth=>SVGLoader.createShapes(pth).forEach(sh=>shapes.push(sh)));
+  const geo=new THREE.ExtrudeGeometry(shapes,{depth:26,bevelEnabled:true,bevelThickness:7,bevelSize:4,bevelSegments:4,curveSegments:mobile?10:18});
+  geo.translate(-400,-380,-13);
+  const mat=new THREE.MeshPhysicalMaterial({color:0x4a4b4f,roughness:0.42,metalness:0.05,clearcoat:1,clearcoatRoughness:0.12,sheen:0.4,sheenColor:new THREE.Color(0xa8dcc9)});
+  const line=new THREE.Mesh(geo,mat); line.scale.set(1,-1,1);
+  // pivot at the hook (top-left end of the stem) so a ring swings from there
+  const hook=new THREE.Vector3(70-400,-(75-380),0);
+  const pivot=new THREE.Group(); pivot.position.copy(hook); scene.add(pivot);
+  line.position.set(-hook.x,-hook.y,0); pivot.add(line);
+  const world=new THREE.Group(); scene.add(world); world.add(discs); world.add(pivot);
+
+  // pigment dust in logo colours
+  const N=mobile?140:280,pos=new Float32Array(N*3),col=new Float32Array(N*3);
+  const pal=[new THREE.Color(0xede59a),new THREE.Color(0xa8dcc9),new THREE.Color(0x2ba88a),new THREE.Color(0xd8c95a)];
+  for(let i=0;i<N;i++){const r=380+Math.random()*420,a=Math.random()*Math.PI*2;pos[i*3]=Math.cos(a)*r;pos[i*3+1]=(Math.random()-.5)*900;pos[i*3+2]=Math.sin(a)*r*.5-150;const c=pal[i%4];col.set([c.r,c.g,c.b],i*3)}
   const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));pg.setAttribute('color',new THREE.BufferAttribute(col,3));
-  const dust=new THREE.Points(pg,new THREE.PointsMaterial({size:0.045,vertexColors:true,transparent:true,opacity:.85,depthWrite:false}));
+  const dust=new THREE.Points(pg,new THREE.PointsMaterial({size:7,vertexColors:true,transparent:true,opacity:.8,depthWrite:false}));
   scene.add(dust);
 
-  scene.add(new THREE.AmbientLight(0xffffff,0.35));
-  const key=new THREE.DirectionalLight(0xffe2c4,2.2); key.position.set(-3,4,4); scene.add(key);
-  const rimL=new THREE.PointLight(0x2ba88a,7,12); rimL.position.set(2.5,0.5,-2.5); scene.add(rimL);
-  const fill=new THREE.PointLight(0xede59a,4,10); fill.position.set(2,-2,3); scene.add(fill);
+  scene.add(new THREE.AmbientLight(0xffffff,0.5));
+  const key=new THREE.DirectionalLight(0xfff1d6,2.4); key.position.set(-600,800,900); scene.add(key);
+  const rimL=new THREE.PointLight(0x2ba88a,3,0,0); rimL.position.set(500,200,-400); scene.add(rimL);
 
-  const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
+  const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.z=w/h<0.9?2100:1650;camera.updateProjectionMatrix()};
   resize(); addEventListener('resize',resize);
 
-  let tx=0,ty=0,cx=0,cy=0,swing=0,swingT=99,clapT=99;
+  let tx=0,ty=0,cx=0,cy=0,swingT=99;
   stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5);ty=((e.clientY-r.top)/r.height-.5)});
   stage.addEventListener('pointerleave',()=>{tx=0;ty=0});
   const rip=document.getElementById('ripple');
   let actx;
   const chime=()=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t=actx.currentTime;[880,1320,1760].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.08/(i+1),t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+2.2);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+2.3)})}catch(_){}};
-  const ring=()=>{swingT=0;clapT=0;rip.classList.remove('go');void rip.offsetWidth;rip.classList.add('go');chime();if(reduce.matches)draw(0)};
+  const ring=()=>{swingT=0;rip.classList.remove('go');void rip.offsetWidth;rip.classList.add('go');chime();kick()};
   renderer.domElement.addEventListener('click',ring);
   renderer.domElement.setAttribute('tabindex','0');
   renderer.domElement.setAttribute('aria-label','צלצלו בפעמון');
@@ -520,24 +531,22 @@ try{
 
   const clock=new THREE.Clock();let visible=true,raf=0;
   function draw(dt){
-    const t=clock.elapsedTime;
+    const t=clock.elapsedTime, still=reduce.matches;
     cx+=(tx-cx)*0.06; cy+=(ty-cy)*0.06;
-    swingT+=dt; clapT+=dt;
-    const sw=swingT<3?Math.sin(swingT*7)*Math.exp(-swingT*1.6)*0.32:0;
-    pivot.rotation.z=sw+cx*-0.25;
-    pivot.rotation.x=cy*0.25+0.06;
-    bell.rotation.y=reduce.matches?0.4:t*0.25;
-    clapPivot.rotation.z=clapT<3?Math.sin(clapT*9+1)*Math.exp(-clapT*1.8)*0.5:0;
-    pivot.position.y=1.45+(reduce.matches?0:Math.sin(t*0.9)*0.06);
-    dust.rotation.y=reduce.matches?0:t*0.04;
+    swingT+=dt;
+    const sw=swingT<3.5?Math.sin(swingT*6)*Math.exp(-swingT*1.3)*0.28:0;
+    pivot.rotation.z=-sw;
+    world.rotation.y=(still?0.18:Math.sin(t*0.45)*0.32)+cx*0.5;
+    world.rotation.x=cy*0.35+0.05;
+    world.position.y=still?0:Math.sin(t*0.9)*12;
+    dust.rotation.y=still?0:t*0.04;
     renderer.render(scene,camera);
   }
-  function loop(){raf=0;if(!visible||document.hidden)return;draw(clock.getDelta());if(!reduce.matches||swingT<3)raf=requestAnimationFrame(loop)}
-  const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+  function loop(){raf=0;if(!visible||document.hidden)return;draw(clock.getDelta());if(!reduce.matches||swingT<3.5)raf=requestAnimationFrame(loop)}
+  function kick(){if(!raf)raf=requestAnimationFrame(loop)}
   new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)kick()}).observe(stage);
   document.addEventListener('visibilitychange',kick);
   reduce.addEventListener?.('change',kick);
-  renderer.domElement.addEventListener('click',kick);
   draw(0); kick();
 }catch(err){console.warn('3D unavailable',err);fail()}
 </script>
