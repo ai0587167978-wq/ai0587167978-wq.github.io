@@ -500,11 +500,12 @@ footer.site{background:var(--ink);color:#E3EFEA;padding:80px 0 40px}
 <label>מה מעניין אותך?<select name="topic"><option>קורס ציור ואומנות</option><option>סדנת יצירה על אבנים</option><option>סדנת ציור בקפה</option><option>סדנת ציור על כפות</option><option>סדנת אומנות המשך תמונה</option><option>סדנת צבעי מים</option><option>סדנת ציור צלליות</option><option>אחר</option></select></label>
 <label>מספר משתתפות (רשות)<input name="count" type="number" min="1" inputmode="numeric" placeholder="לדוגמה: 15"></label>
 <label class="full">ספרי לנו עוד<textarea name="msg" placeholder="על הקבוצה, על האירוע או על הרעיון שלך…"></textarea></label>
+<input name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
 <div class="form-actions">
-<button class="btn btn-ink" type="submit" data-via="mail">שליחת הפנייה במייל</button>
+<button class="btn btn-ink" type="submit">שליחת הפנייה</button>
 <a class="btn btn-line" href="tel:+972527176329">או התקשרו: <span dir="ltr">052-717-6329</span></a>
 </div>
-<p class="form-note" id="formNote" aria-live="polite">הפנייה נפתחת בתוכנת המייל שלך ונשלחת ישירות לעטרה.</p>
+<p class="form-note" id="formNote" aria-live="polite">הפנייה נשלחת ישירות למייל של עטרה, באמצעות שירות הטפסים FormSubmit.</p>
 </form>
 </div>
 </div>
@@ -536,13 +537,26 @@ footer.site{background:var(--ink);color:#E3EFEA;padding:80px 0 40px}
   document.querySelectorAll('.reveal').forEach(function(el){io?io.observe(el):el.classList.add('in')});
   var f=document.getElementById('lead'),note=document.getElementById('formNote');
   try{var tp=new URLSearchParams(location.search).get('topic');if(tp){for(var i=0;i<f.topic.options.length;i++){if(f.topic.options[i].text===tp){f.topic.selectedIndex=i;break}}}}catch(_){}
+  var btn=f.querySelector('button[type=submit]'),MAIL='at7176329@gmail.com';
   f.addEventListener('submit',function(ev){
     ev.preventDefault();
-    var via='mail',d=new FormData(f);
+    if(btn.disabled)return;
+    var d=new FormData(f);
     if(!d.get('name')||!d.get('phone')){note.textContent='נא למלא שם וטלפון.';(d.get('name')?f.phone:f.name).focus();return}
     var text='שלום עטרה, פנייה מהאתר של פעמונית:\nשם: '+d.get('name')+'\nטלפון: '+d.get('phone')+'\nנושא: '+d.get('topic')+(d.get('count')?'\nמספר משתתפות: '+d.get('count'):'')+(d.get('msg')?'\nפרטים: '+d.get('msg'):'');
-    location.href='mailto:at7176329@gmail.com?subject='+encodeURIComponent('פנייה מהאתר – '+d.get('topic'))+'&body='+encodeURIComponent(text);
-    note.textContent='תודה רבה! ההודעה מוכנה לשליחה. נחזור אלייך בהקדם.';
+    var subject='פנייה מהאתר – '+d.get('topic');
+    var data={_subject:subject,_template:'table',_honey:d.get('_honey')||'','שם':d.get('name'),'טלפון':d.get('phone'),'נושא':d.get('topic'),'מספר משתתפות':d.get('count')||'לא צוין','פרטים':d.get('msg')||'לא צוין'};
+    btn.disabled=true;note.textContent='שולחת את הפנייה…';
+    fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw new Error(j.message||r.status)})})
+      .then(function(){f.reset();note.textContent='תודה רבה! הפנייה נשלחה ונחזור אלייך בהקדם.'})
+      .catch(function(){
+        // אם השליחה נכשלה, הפרטים נשארים בטופס ואפשר לשלוח מתוכנת המייל
+        note.textContent='השליחה לא הצליחה. אפשר להתקשר, או ';
+        var a=document.createElement('a');a.href='mailto:'+MAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text);a.textContent='לשלוח מתוכנת המייל שלך';
+        note.appendChild(a);note.appendChild(document.createTextNode('.'));
+      })
+      .then(function(){btn.disabled=false});
   });
 })();
 </script>
