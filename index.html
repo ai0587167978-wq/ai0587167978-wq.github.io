@@ -297,6 +297,9 @@ input,select,textarea{font:inherit;font-weight:400;font-size:17px;padding:12px 1
 textarea{resize:vertical;min-height:110px}
 .form-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px}
 .form-actions .btn{flex:1 1 200px}
+.btn.sending{cursor:wait;opacity:.85;transform:none}
+.btn.sending::before{content:"";width:18px;height:18px;border-radius:50%;border:3px solid currentColor;border-top-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .form-note{grid-column:1/-1;font-size:14px;color:var(--muted)}
 @media (max-width:560px){form{grid-template-columns:1fr}}
 
@@ -538,6 +541,8 @@ footer.site{background:var(--ink);color:#E3EFEA;padding:80px 0 40px}
   var f=document.getElementById('lead'),note=document.getElementById('formNote');
   try{var tp=new URLSearchParams(location.search).get('topic');if(tp){for(var i=0;i<f.topic.options.length;i++){if(f.topic.options[i].text===tp){f.topic.selectedIndex=i;break}}}}catch(_){}
   var btn=f.querySelector('button[type=submit]'),MAIL='at7176329@gmail.com';
+  // פתיחת החיבור לשירות כבר בתחילת המילוי, כדי לקצר את השליחה
+  f.addEventListener('focusin',function(){var l=document.createElement('link');l.rel='preconnect';l.href='https://formsubmit.co';l.crossOrigin='anonymous';document.head.appendChild(l)},{once:true});
   f.addEventListener('submit',function(ev){
     ev.preventDefault();
     if(btn.disabled)return;
@@ -546,7 +551,7 @@ footer.site{background:var(--ink);color:#E3EFEA;padding:80px 0 40px}
     var text='שלום עטרה, פנייה מהאתר של פעמונית:\nשם: '+d.get('name')+'\nטלפון: '+d.get('phone')+'\nנושא: '+d.get('topic')+(d.get('count')?'\nמספר משתתפות: '+d.get('count'):'')+(d.get('msg')?'\nפרטים: '+d.get('msg'):'');
     var subject='פנייה מהאתר – '+d.get('topic');
     var data={_subject:subject,_template:'table',_honey:d.get('_honey')||'','שם':d.get('name'),'טלפון':d.get('phone'),'נושא':d.get('topic'),'מספר משתתפות':d.get('count')||'לא צוין','פרטים':d.get('msg')||'לא צוין'};
-    btn.disabled=true;note.textContent='שולחת את הפנייה…';
+    btn.disabled=true;btn.classList.add('sending');btn.textContent='שולחים, נא להמתין…';note.textContent='הפנייה בדרך. השליחה עשויה להימשך כמה שניות, נא לא לסגור את הדף.';
     fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
       .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw new Error(j.message||r.status)})})
       .then(function(){f.reset();note.textContent='תודה רבה! הפנייה נשלחה ונחזור אלייך בהקדם.'})
@@ -556,7 +561,7 @@ footer.site{background:var(--ink);color:#E3EFEA;padding:80px 0 40px}
         var a=document.createElement('a');a.href='mailto:'+MAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text);a.textContent='לשלוח מתוכנת המייל שלך';
         note.appendChild(a);note.appendChild(document.createTextNode('.'));
       })
-      .then(function(){btn.disabled=false});
+      .then(function(){btn.disabled=false;btn.classList.remove('sending');btn.textContent='שליחת הפנייה'});
   });
 })();
 </script>
